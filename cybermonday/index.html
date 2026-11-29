@@ -164,11 +164,21 @@ h1 span{color:var(--red)}
 @keyframes gl2{0%,100%{clip-path:inset(46% 0 0 0);transform:translate(5px,-2px)}25%{clip-path:inset(10% 0 70% 0);transform:translate(9px,0)}60%{clip-path:inset(60% 0 15% 0);transform:translate(3px,-3px)}85%{clip-path:inset(35% 0 40% 0);transform:translate(7px,1px)}}
 .cy-sub{margin:14px 0 0;font:700 clamp(12px,1.6vw,15px) 'Silkscreen',monospace;letter-spacing:.14em;color:#fff}
 .cy-sub::before,.cy-sub::after{content:'';display:inline-block;width:28px;height:2px;margin:0 12px;vertical-align:middle;background:#ff2fb3}
-.cy-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;margin-top:40px;text-align:left}
+.cy-grid{display:flex;flex-direction:column;align-items:center;gap:26px;margin-top:30px;text-align:center}
+.cy-text{display:flex;flex-direction:column;align-items:center;max-width:640px}
+.term{width:100%;max-width:460px;text-align:left}
+html:not(.vb) .term{order:-1}
+html:not(.vb) .term-h,html:not(.vb) .term-p{display:none}
+html:not(.vb) .term-b{padding:12px}
+html:not(.vb) .term-st{display:inline}
+html:not(.vb) .term-big{display:inline;margin:0 0 0 6px;font-size:15px}
+html:not(.vb) .term .timer{margin-top:10px}
+html:not(.vb) .term .tc{padding:6px 0}
 .cy-h{font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.02}
 .cy-h span{color:#27f0ff}
-.cy .lead{margin-top:12px;max-width:500px;font:400 15px/1.4 'Onest',sans-serif;letter-spacing:-.005em;color:var(--soft);text-wrap:pretty}
-.cy .hero-cta{display:inline-flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:22px}
+.cy .lead{margin:12px auto 0;max-width:500px;font:400 15px/1.4 'Onest',sans-serif;letter-spacing:-.005em;color:var(--soft);text-wrap:pretty}
+.cy .hero-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.cy .btn-cy{min-width:280px}
 .cy .from{text-align:center;font-size:13px}
 .btn-cy{background:#27f0ff;color:#0b0e10;box-shadow:4px 4px 0 #ff2fb3}
 .btn-cy:hover{color:#0b0e10;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff2fb3}
@@ -184,16 +194,9 @@ h1 span{color:var(--red)}
 .term .tc.r b{color:#ff2fb3;text-shadow:none}
 @media (max-width:900px){
   .cy{padding-top:28px}
-  .cy-grid{grid-template-columns:1fr;gap:22px;margin-top:22px}
-  .cy .hero-cta{display:flex}
+  .cy-grid{gap:22px;margin-top:22px}
+  .cy .hero-cta{align-self:stretch}
   .hero-cta .btn{width:100%}
-  html:not(.vb) .term{order:-1}
-  html:not(.vb) .term-h,html:not(.vb) .term-p{display:none}
-  html:not(.vb) .term-b{padding:12px}
-  html:not(.vb) .term-st{display:inline}
-  html:not(.vb) .term-big{display:inline;margin:0 0 0 6px;font-size:15px}
-  html:not(.vb) .term .timer{margin-top:10px}
-  html:not(.vb) .term .tc{padding:6px 0}
 }
 @media (max-width:420px){.cy-sub::before,.cy-sub::after{width:14px;margin:0 8px}.term .tc b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.gb,.glitch span::before,.glitch span::after{animation:none!important}}
@@ -302,7 +305,7 @@ footer{margin-top:24px;padding:28px 0 36px;border-top:1px solid var(--line);font
       <i class="gb" style="top:20%;left:30%;width:60px;background:#27f0ff"></i>
       <i class="gb" style="top:62%;left:-10px;width:120px;background:#27f0ff"></i>
       <i class="gb" style="top:70%;right:3%;width:70px;background:#ff2fb3"></i>
-      <i class="gb thin" style="top:94%;left:10%;width:220px;background:#ff3d47"></i>
+      <i class="gb thin" style="top:3%;left:40%;width:220px;background:#ff3d47"></i>
     </div>
     <div class="wrap cy-in">
       <p class="cy-top">DENRO13 PRESENTS</p>
