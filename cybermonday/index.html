@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://denro13edu.com/cybermonday/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -142,6 +142,50 @@ h1 span{color:var(--red)}
 .pass-f span{display:block;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--muted)}
 .pass-f b{font:700 14px 'JetBrains Mono',monospace}
 
+
+/* первый экран: Cyber Monday, глитч */
+.cy{position:relative;overflow:hidden;padding:44px 0 40px;background:radial-gradient(ellipse at 50% 0%,#1a1440 0%,#0b0e10 60%)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.gbs{position:absolute;left:0;right:0;top:0;height:clamp(300px,42vw,440px);pointer-events:none}
+.gb{position:absolute;height:8px;opacity:.85;pointer-events:none;animation:gbm 6s steps(1) infinite}
+.gb.thin{height:2px;opacity:.6}
+.gb:nth-of-type(2n){animation-delay:-2s}.gb:nth-of-type(3n){animation-delay:-4s}
+@keyframes gbm{0%,100%{transform:translateX(0)}20%{transform:translateX(24px)}40%{transform:translateX(-14px);opacity:.3}60%{transform:translateX(6px)}}
+.cy-in{position:relative;z-index:1;text-align:center}
+.cy-top{margin:0 0 6px;font:700 13px 'Silkscreen',monospace;letter-spacing:.2em;color:#27f0ff}
+.glitch{display:flex;flex-direction:column;align-items:center;font:900 clamp(56px,15vw,170px)/.92 'Unbounded',sans-serif;letter-spacing:-.01em;color:#fff;text-transform:uppercase}
+.glitch span{position:relative;display:block;background:repeating-linear-gradient(0deg,#fff 0 6px,rgba(255,255,255,.55) 6px 8px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.glitch span::before,.glitch span::after{content:attr(data-t);position:absolute;inset:0;-webkit-text-fill-color:currentColor;background:none;mix-blend-mode:screen;pointer-events:none}
+.glitch span::before{color:#27f0ff;transform:translate(-5px,2px);clip-path:inset(0 0 52% 0);animation:gl1 3.2s steps(1) infinite}
+.glitch span::after{color:#ff2fb3;transform:translate(5px,-2px);clip-path:inset(46% 0 0 0);animation:gl2 2.7s steps(1) infinite}
+.glitch span:last-child::before{animation-delay:-1.1s}.glitch span:last-child::after{animation-delay:-.6s}
+@keyframes gl1{0%,100%{clip-path:inset(0 0 52% 0);transform:translate(-5px,2px)}30%{clip-path:inset(20% 0 60% 0);transform:translate(-9px,0)}55%{clip-path:inset(70% 0 5% 0);transform:translate(-3px,3px)}80%{clip-path:inset(5% 0 80% 0);transform:translate(-7px,-1px)}}
+@keyframes gl2{0%,100%{clip-path:inset(46% 0 0 0);transform:translate(5px,-2px)}25%{clip-path:inset(10% 0 70% 0);transform:translate(9px,0)}60%{clip-path:inset(60% 0 15% 0);transform:translate(3px,-3px)}85%{clip-path:inset(35% 0 40% 0);transform:translate(7px,1px)}}
+.cy-sub{margin:14px 0 0;font:700 clamp(12px,1.6vw,15px) 'Silkscreen',monospace;letter-spacing:.14em;color:#fff}
+.cy-sub::before,.cy-sub::after{content:'';display:inline-block;width:28px;height:2px;margin:0 12px;vertical-align:middle;background:#ff2fb3}
+.cy-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;margin-top:40px;text-align:left}
+.cy-h{font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.02}
+.cy-h span{color:#27f0ff}
+.btn-cy{background:#27f0ff;color:#0b0e10;box-shadow:4px 4px 0 #ff2fb3}
+.btn-cy:hover{color:#0b0e10;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff2fb3}
+.term{border:1px solid rgba(39,240,255,.5);background:rgba(8,10,24,.85);box-shadow:0 0 0 1px rgba(255,47,179,.25),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(39,240,255,.12)}
+.term-h{display:flex;justify-content:space-between;padding:8px 14px;background:#27f0ff;color:#0b0e10;font:700 12px 'Silkscreen',monospace;letter-spacing:.1em}
+.term-b{padding:18px 16px 16px}
+.term-st{margin:0;font:700 13px 'Silkscreen',monospace;letter-spacing:.1em;color:#27f0ff}
+.term-big{margin:6px 0 14px;font:900 24px/1.1 'Unbounded',sans-serif}
+.term-p{margin:12px 0 0;color:var(--soft);font-size:14px}
+.term .tc{border-radius:0;background:#0d1030;border:1px solid rgba(39,240,255,.25)}
+.term .tc b{font:700 30px/1.1 'Silkscreen',monospace;color:#fff;text-shadow:2px 0 #ff2fb3,-2px 0 #27f0ff}
+.term .tc.r{border-color:rgba(255,47,179,.6);background:rgba(255,47,179,.1)}
+.term .tc.r b{color:#ff2fb3;text-shadow:none}
+@media (max-width:900px){
+  .cy{padding-top:32px}
+  .cy-grid{grid-template-columns:1fr;gap:28px;margin-top:30px}
+  .hero-cta .btn{width:100%}
+}
+@media (max-width:420px){.cy-sub::before,.cy-sub::after{width:14px;margin:0 8px}.term .tc b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.gb,.glitch span::before,.glitch span::after{animation:none!important}}
+
 /* секции без больших отступов */
 section{padding:18px 0}
 .sec-h{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-width:720px}
@@ -236,43 +280,44 @@ footer{margin-top:24px;padding:28px 0 36px;border-top:1px solid var(--line);font
 </style>
 </head>
 <body>
-<header class="hdr">
-  <div class="wrap top">
-    <span class="brand">DENRO13</span>
-    <span class="mono cm">Киберпонедельник</span>
-  </div>
-</header>
 
 <main id="top">
-  <section class="hero">
-    <div class="glow gr"></div><div class="glow gt"></div><div class="grid-bg"></div>
-    <div class="wrap hero-in">
-      <div>
-        <p class="kicker mono">Закрытый клуб рациональных инвесторов</p>
-        <h1>Впервые открываю клуб <span>для всех</span></h1>
-        <p class="lead">Раньше сюда попадали только мои ученики после обучения. Но сегодня <b>на 24 часа</b> я открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
-        <div class="hero-cta">
-          <a class="btn btn-red" href="#tariffs" data-cta>Выбрать тариф</a>
-          <span class="from">от <b>30 €</b> в месяц · тестовый режим</span>
-        </div>
-      </div>
-      <div class="pass" aria-label="Время до закрытия набора">
-        <div class="pass-h"><span class="mono">BOARDING PASS</span><b>CYBER MONDAY</b></div>
-        <div class="pass-b">
-          <span class="mono st" data-pass-st>Посадка открыта</span>
-          <div class="big" data-pass-big>До закрытия</div>
-          <p data-pass-p>Набор в клуб открыт только 24 часа</p>
-          <div class="timer" data-timer>
-            <div class="tc"><b data-d>00</b><span>дней</span></div>
-            <div class="tc"><b data-h>00</b><span>часов</span></div>
-            <div class="tc"><b data-m>00</b><span>минут</span></div>
-            <div class="tc r"><b data-s>00</b><span>секунд</span></div>
+  <section class="hero cy">
+    <div class="scan"></div>
+    <div class="gbs" aria-hidden="true">
+      <i class="gb" style="top:8%;left:6%;width:90px;background:#3a3bff"></i>
+      <i class="gb" style="top:14%;left:62%;width:140px;background:#ff2fb3"></i>
+      <i class="gb" style="top:20%;left:30%;width:60px;background:#27f0ff"></i>
+      <i class="gb" style="top:62%;left:-10px;width:120px;background:#27f0ff"></i>
+      <i class="gb" style="top:70%;right:3%;width:70px;background:#ff2fb3"></i>
+      <i class="gb thin" style="top:94%;left:10%;width:220px;background:#ff3d47"></i>
+    </div>
+    <div class="wrap cy-in">
+      <p class="cy-top">DENRO13 PRESENTS</p>
+      <h1 class="glitch" aria-label="Cyber Monday"><span data-t="CYBER">CYBER</span><span data-t="MONDAY">MONDAY</span></h1>
+      <p class="cy-sub">30.11 · 24 ЧАСА</p>
+      <div class="cy-grid">
+        <div class="cy-text">
+          <p class="kicker mono">Закрытый клуб рациональных инвесторов</p>
+          <h2 class="cy-h">Впервые открываю клуб <span>для всех</span></h2>
+          <p class="lead">Раньше сюда попадали только мои ученики после обучения. Но сегодня <b>на 24 часа</b> я открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
+          <div class="hero-cta">
+            <a class="btn btn-cy" href="#tariffs" data-cta>Выбрать тариф</a>
+            <span class="from">от <b>30 €</b> в месяц · тестовый режим</span>
           </div>
-          <div class="perf"></div>
-          <div class="pass-f">
-            <div><span>КЛУБ</span><b>300+</b></div>
-            <div><span>ЦЕНА</span><b>от 30 €</b></div>
-            <div><span>ФОРМАТ</span><b>TELEGRAM</b></div>
+        </div>
+        <div class="term" aria-label="Время до закрытия набора">
+          <div class="term-h"><span>RI CLUB</span><span>30.11</span></div>
+          <div class="term-b">
+            <p class="term-st" data-pass-st>&gt; НАБОР ОТКРЫТ</p>
+            <p class="term-big" data-pass-big>До закрытия</p>
+            <div class="timer" data-timer>
+              <div class="tc"><b data-d>00</b><span>дней</span></div>
+              <div class="tc"><b data-h>00</b><span>часов</span></div>
+              <div class="tc"><b data-m>00</b><span>минут</span></div>
+              <div class="tc r"><b data-s>00</b><span>секунд</span></div>
+            </div>
+            <p class="term-p" data-pass-p>Набор в клуб открыт только 24 часа</p>
           </div>
         </div>
       </div>
@@ -383,7 +428,7 @@ footer{margin-top:24px;padding:28px 0 36px;border-top:1px solid var(--line);font
 
   <section class="final">
     <div class="wrap">
-      <span class="mono" data-final-k>Посадка открыта только 30.11</span>
+      <span class="mono" data-final-k>Набор открыт только 30.11</span>
       <h2>Закрытый клуб рациональных инвесторов</h2>
       <a class="btn btn-red" href="#tariffs" data-cta>Занять место в клубе</a>
     </div>
@@ -462,12 +507,12 @@ footer{margin-top:24px;padding:28px 0 36px;border-top:1px solid var(--line);font
   });
 
   if (phase === 'before') {
-    $('[data-pass-st]').textContent = 'Скоро посадка';
+    $('[data-pass-st]').textContent = '> НАБОР СКОРО';
     $('[data-pass-big]').textContent = 'До открытия';
     $('[data-pass-p]').textContent = 'Набор в клуб откроется 30 ноября в 12:00 и будет открыт 24 часа';
     $('[data-tnote]').textContent = 'Оплата откроется 30 ноября в 12:00 по Варшаве.';
   } else if (phase === 'closed') {
-    $('[data-pass-st]').textContent = 'Посадка завершена';
+    $('[data-pass-st]').textContent = '> НАБОР ЗАКРЫТ';
     $('[data-pass-big]').textContent = 'Набор закрыт';
     $('[data-pass-p]').textContent = 'Тестовый набор в клуб завершен. Спасибо всем, кто с нами!';
     $('[data-timer]').hidden = true;
