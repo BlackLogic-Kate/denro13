@@ -227,11 +227,11 @@ h1 span{color:var(--red)}
 .hero.vb .cy-tw{order:-1}
 /* компьютер: слева заголовок, текст и таймер-строка, справа большой Денис */
 @media (min-width:901px){
-  .hero.cy{padding-bottom:0}
+  .hero.cy{padding-bottom:56px}
   .cy .cy-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:24px;align-items:start;text-align:left}
   .cy .cy-in > *{grid-column:1}
   .cy .cy-grid{display:contents}
-  .den-a{grid-column:2!important;grid-row:1 / span 6;align-self:end;justify-self:center;width:100%;max-width:520px;margin:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 40px rgba(255,47,179,.35))}
+  .den-a{grid-column:2!important;grid-row:1 / span 4;align-self:start;justify-self:center;width:112%;max-width:600px;margin:34px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent 96%);mask-image:linear-gradient(#000 70%,transparent 96%);filter:none}
   .cy .cy-top{margin:34px 0 10px;justify-self:start}
   .cy .glitch{align-items:flex-start;font-size:clamp(84px,8.6vw,124px)}
   .cy-sub{text-align:left;margin-top:16px}
@@ -242,11 +242,11 @@ h1 span{color:var(--red)}
   .cy .cy-card .lead{margin:12px 0 0;max-width:540px;font-size:17px}
   .cy .cy-card .hero-cta{flex-direction:row;align-items:center;gap:18px;margin-top:24px}
   .cy .cy-card .from{text-align:left}
-  .cy-tw{margin:28px 0 48px}
-  .cy .term{background:none;border:0;box-shadow:none;display:block}
+  .cy-tw{grid-column:2!important;grid-row:5;justify-self:center;margin:-150px 0 0;position:relative;z-index:1}
+  .cy .term{background:rgba(8,10,26,.88);border:1px solid rgba(39,240,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.5);display:block;padding:14px 18px}
   .cy .term-b{padding:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:18px}
   .cy .term-st,.cy .term-p{display:none}
-  .cy .term-big{margin:0;font:700 13px/1.35 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff4fc0;width:auto;text-align:left}
+  .cy .term-big{margin:0;font:700 13px/1.35 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff4fc0;width:auto;text-align:left;white-space:nowrap}
   .cy .term .timer{display:flex;gap:8px;margin:0}
   .cy .term .tc{width:78px;padding:8px 0 6px;background:rgba(13,16,48,.7);border:1px solid rgba(39,240,255,.35)}
   .cy .term .tc b{font-size:28px}
