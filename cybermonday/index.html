@@ -70,181 +70,197 @@ fbq('track', 'PageView');
 <style>
 :root{
   --bg:#0b0e10;--card:#11161a;--card2:#161d21;
-  --line:rgba(255,255,255,.09);--text:#f2f4f3;--soft:#c3ccce;--muted:#93a0a4;
-  --red:#ff3d47;--mint:#a8e3dc;--teal:#132a31;--cy:#5ee7ff;
+  --line:rgba(255,255,255,.1);--text:#f2f4f3;--soft:#c3ccce;--muted:#93a0a4;
+  --red:#ff3d47;--mint:#a8e3dc;--teal:#163b46;--r:8px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 'Onest',system-ui,-apple-system,sans-serif;overflow-x:hidden}
 a{color:var(--mint)}a:hover{color:#fff}
 h1,h2,h3{margin:0;font-family:'Unbounded','Onest',sans-serif;line-height:1.08}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;font:700 16px 'Onest',sans-serif;text-decoration:none;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s,background .2s}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 36px rgba(255,61,71,.32)}
-.btn-red:hover{color:#fff;transform:translateY(-2px);box-shadow:0 14px 46px rgba(255,61,71,.48)}
-.btn-line{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.28)}
-.btn-line:hover{color:#fff;border-color:var(--mint);background:rgba(168,227,220,.08)}
+/* кнопки: прямоугольные, с суммой */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:var(--r);border:0;font:700 16px 'Onest',sans-serif;text-decoration:none;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(255,61,71,.3)}
+.btn-red:hover{color:#fff;transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,61,71,.45)}
 .btn-block{width:100%}
-.btn.off{background:#2a3034;color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none;pointer-events:none;border-color:transparent}
+.btn svg{flex:none}
+.buy{justify-content:space-between;padding:0 18px 0 20px;min-height:60px}
+.buy .bt{display:flex;align-items:center;gap:10px}
+.buy .sum{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:6px;background:rgba(0,0,0,.22);font:700 16px 'JetBrains Mono',monospace}
+.buy.ghost{background:#f2f4f3;color:var(--bg);box-shadow:none}
+.buy.ghost:hover{color:var(--bg);background:#fff}
+.buy.ghost .sum{background:rgba(11,14,16,.08)}
+.btn.off{background:#232a2e;color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none;pointer-events:none}
+.btn.off .sum{display:none}
 
-/* header */
+/* шапка */
 .hdr{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.hdr.scrolled{background:rgba(11,14,16,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hdr.scrolled{background:rgba(11,14,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
-.brand{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--bg);font:900 14px 'Unbounded',sans-serif;letter-spacing:.02em;text-decoration:none}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.hdr .btn{min-height:44px;padding:0 20px;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font:900 15px 'Unbounded',sans-serif;letter-spacing:.02em;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:6px}
+.brand span{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--muted);display:block;margin-top:2px}
+.brand:hover{color:#fff}
+.hdr .btn{min-height:42px;padding:0 16px;font-size:14px}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:120px 0 72px}
+/* первый экран */
+.hero{position:relative;overflow:hidden;padding:84px 0 28px}
 .glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
-.glow.gr{left:-260px;top:-260px;width:680px;height:680px;background:radial-gradient(circle,rgba(255,61,71,.3),rgba(255,61,71,0) 65%)}
-.glow.gt{right:-320px;top:60px;width:820px;height:820px;background:radial-gradient(circle,rgba(47,120,135,.42),rgba(47,120,135,0) 65%)}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(168,227,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,227,220,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,61,71,.12);border:1px solid rgba(255,61,71,.45);color:#ffd5d7}
-.tag b{color:var(--red)}
-.kicker{margin:22px 0 10px;color:var(--mint)}
-h1{font-weight:900;font-size:clamp(34px,5.6vw,72px);line-height:.98;letter-spacing:-.01em}
+.glow.gr{left:-260px;top:-220px;width:620px;height:620px;background:radial-gradient(circle,rgba(255,61,71,.26),rgba(255,61,71,0) 65%)}
+.glow.gt{right:-320px;top:80px;width:820px;height:820px;background:radial-gradient(circle,rgba(47,120,135,.4),rgba(47,120,135,0) 65%)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'text logo' 'text pass';column-gap:48px;align-items:center}
+.h-text{grid-area:text}.logo{grid-area:logo}.pass{grid-area:pass}
+.strip{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--soft)}
+.strip span{padding:0 12px;border-left:1px solid rgba(255,255,255,.25)}
+.strip span:first-child{padding-left:0;border-left:0;color:var(--red)}
+h1{margin-top:18px;font-weight:900;font-size:clamp(34px,5.6vw,72px);line-height:.98;letter-spacing:-.01em}
 h1 span{color:var(--red)}
-.lead{margin:20px 0 0;max-width:560px;font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.lead{margin:18px 0 0;max-width:560px;font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
 .lead b{color:#fff}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:26px}
 .from{font-size:15px;color:var(--muted)}
-.from b{color:#fff;font-weight:700}
+.from b{color:#fff}
+.logo{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.logo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.logo .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}
+.logo .cap b{color:var(--mint)}
 
-/* ticket card in hero */
-.pass{position:relative;border-radius:26px;background:linear-gradient(160deg,#16252a,#0f1518);border:1px solid rgba(168,227,220,.28);box-shadow:0 40px 90px rgba(0,0,0,.55);overflow:hidden}
-.pass-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--red);color:#fff}
+/* посадочный талон */
+.pass{position:relative;margin-top:-56px;margin-left:24px;margin-right:-12px;border-radius:var(--r);background:#f1efe8;color:var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.pass-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--red);color:#fff}
 .pass-h b{font:900 13px 'Unbounded',sans-serif}
-.pass-b{padding:22px 20px 20px}
-.pass-b .st{color:var(--mint)}
-.pass-b .big{margin:8px 0 4px;font:900 clamp(26px,3vw,34px)/1.05 'Unbounded',sans-serif}
-.pass-b p{margin:0;color:var(--soft);font-size:15px}
-.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
-.tc{padding:10px 0;border-radius:14px;background:rgba(11,14,16,.6);border:1px solid var(--line);text-align:center}
-.tc b{display:block;font:700 24px/1.2 'Unbounded',sans-serif}
-.tc span{font-size:11px;color:var(--muted)}
-.tc.r{background:rgba(255,61,71,.14);border-color:rgba(255,61,71,.5)}
+.pass-b{padding:16px 16px 14px}
+.pass-b .st{color:#6b675d}
+.pass-b .big{margin:4px 0 12px;font:900 22px/1.1 'Unbounded',sans-serif}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tc{padding:8px 0;border-radius:6px;background:var(--bg);color:#fff;text-align:center}
+.tc b{display:block;font:700 22px/1.2 'JetBrains Mono',monospace}
+.tc span{font-size:10px;color:var(--muted)}
 .tc.r b{color:var(--red)}
-.perf{border-top:2px dashed rgba(168,227,220,.25);margin:20px -20px 0;position:relative}
-.perf::before,.perf::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
-.perf::before{left:-11px}.perf::after{right:-11px}
-.pass-f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-top:16px}
-.pass-f span{display:block;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--muted)}
-.pass-f b{font:700 14px 'JetBrains Mono',monospace}
+.pass-f{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:2px dashed #c4c0b5}
+.pass-f span{display:block;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#6b675d}
+.pass-f b{font:700 13px 'JetBrains Mono',monospace}
 
-/* sections */
-section{padding:80px 0}
-.sec-h{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:720px}
+/* секции без больших отступов */
+section{padding:18px 0}
+.sec-h{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-width:720px}
 .sec-h .mono{color:var(--red)}
-h2{font-weight:900;font-size:clamp(28px,4vw,48px);letter-spacing:-.01em}
-.sec-h p{margin:0;color:var(--soft);font-size:18px}
+h2{font-weight:900;font-size:clamp(26px,4vw,46px);letter-spacing:-.01em}
+.sec-h p{margin:0;color:var(--soft);font-size:17px}
 
-.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.f{position:relative;padding:24px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
-.f:hover{border-color:rgba(168,227,220,.35);transform:translateY(-2px)}
-.f .n{font:700 13px 'JetBrains Mono',monospace;color:var(--red)}
-.f h3{margin:10px 0 8px;font-size:19px;line-height:1.25}
+/* что внутри: пункты + скрины из клуба */
+.inside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px}
+.f{padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.f .n{font:700 12px 'JetBrains Mono',monospace;color:var(--red)}
+.f h3{margin:8px 0 6px;font-size:18px;line-height:1.25}
 .f p{margin:0;color:var(--soft);font-size:15px}
-.f.hl{background:linear-gradient(160deg,#16252a,#11161a);border-color:rgba(168,227,220,.35)}
+.shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.shot .sh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--teal);color:#e4f2f0}
+.shot .sh i{font-style:normal;color:var(--mint)}
+.shot .im{position:relative;max-height:460px;overflow:hidden}
+.shot .im::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.shot img{width:100%}
+.shot figcaption{padding:10px 14px 12px;font-size:13px;color:var(--muted)}
 
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.num{padding:26px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-.num b{display:block;font:900 clamp(34px,4vw,52px)/1 'Unbounded',sans-serif;color:var(--mint)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.num{padding:22px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.num b{display:block;font:900 clamp(32px,4vw,50px)/1 'Unbounded',sans-serif;color:var(--mint)}
 .num:first-child b{color:var(--red)}
-.num span{display:block;margin-top:12px;color:var(--soft);font-size:15px}
-.quote{margin-top:22px;padding:22px 24px;border-radius:22px;background:rgba(19,42,49,.7);border:1px solid rgba(168,227,220,.35);font-size:18px;color:#e4ecea}
+.num span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
+.quote{margin:12px 0 0;padding:18px 20px;border-radius:var(--r);background:var(--teal);font-size:17px;color:#e4ecea;border-left:3px solid var(--mint)}
 .quote b{color:#fff}
 
-/* tariffs */
-.tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.t{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 22px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
-.t.best{background:linear-gradient(165deg,#1b2d33,#11161a);border-color:rgba(168,227,220,.55);box-shadow:0 20px 60px rgba(47,120,135,.25)}
-.t .lbl{align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--soft)}
+/* тарифы: метка полосой сверху карточки */
+.tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.t{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.t .lbl{padding:9px 18px;background:#1f272b;color:var(--soft)}
+.t.best{border-color:rgba(168,227,220,.6)}
 .t.best .lbl{background:var(--mint);color:var(--bg)}
-.t.meet .lbl{background:rgba(255,61,71,.16);color:#ffc9cc}
-.t h3{font-size:20px}
-.t .pr{display:flex;align-items:baseline;gap:10px}
-.t .pr b{font:900 46px/1 'Unbounded',sans-serif}
-.t .pr span{color:var(--muted);font-size:14px}
+.t.meet{border-color:rgba(255,61,71,.55)}
+.t.meet .lbl{background:var(--red);color:#fff}
+.t .tb{display:flex;flex-direction:column;gap:12px;flex:1;padding:18px}
+.t .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.t h3{font-size:19px}
+.t .pr{font:900 40px/1 'Unbounded',sans-serif;white-space:nowrap}
+.t .pr small{font:500 13px 'Onest',sans-serif;color:var(--muted);display:block;text-align:right;margin-top:6px}
 .t p{margin:0;color:var(--soft);font-size:15px;flex:1}
-.t .btn{margin-top:6px}
-.tnote{margin:22px 0 0;text-align:center;color:var(--muted);font-size:14px}
+.tnote{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;color:var(--muted);font-size:13px}
 
-/* students */
-.stud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:34px 32px;border-radius:28px;background:linear-gradient(140deg,#132a31,#11161a 70%);border:1px solid rgba(168,227,220,.35)}
-.stud h2{font-size:clamp(24px,3vw,36px)}
-.stud p{margin:12px 0 0;color:#dbe5e3;font-size:17px;max-width:640px}
-.ok{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--bg);font:900 38px 'Unbounded',sans-serif}
+/* для учеников */
+.stud{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 22px;align-items:center;padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mint)}
+.stud img{width:120px;height:120px;border-radius:6px;object-fit:cover}
+.stud .mono{color:var(--mint)}
+.stud h2{margin-top:8px;font-size:clamp(22px,3vw,32px)}
+.stud img{grid-row:1/3}
+.stud p{grid-column:2;margin:0;color:#dbe5e3;font-size:16px}
+.stud p b{color:#fff}
 
-/* final */
-.final{text-align:center}
-.final h2{margin:10px auto 0;max-width:760px}
+.final{text-align:center;padding:40px 0}
 .final .mono{color:var(--red)}
-.final .hero-cta{justify-content:center}
+.final h2{margin:10px auto 18px;max-width:760px}
 
-/* faq */
-.faq{display:flex;flex-direction:column;gap:10px;max-width:860px}
-details{border-radius:18px;background:var(--card);border:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:700;font-size:17px;cursor:pointer}
+.faq{display:flex;flex-direction:column;gap:8px;max-width:860px}
+details{border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;font-weight:700;font-size:16px;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:var(--mint);font:700 18px 'Onest',sans-serif;transition:transform .2s}
+summary::after{content:'+';flex:none;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:var(--mint);font:700 18px 'Onest',sans-serif;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0;padding:0 22px 20px;color:var(--soft)}
+details p{margin:0;padding:0 18px 18px;color:var(--soft)}
 
-footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.foot{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+footer{margin-top:24px;padding:28px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
 .foot a{color:var(--muted)}
-.disc{max-width:620px}
 
-/* sticky mobile cta */
 .mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none}
-.mcta .btn{width:100%;box-shadow:0 14px 40px rgba(0,0,0,.55),0 10px 36px rgba(255,61,71,.35)}
+.mcta .btn{width:100%;box-shadow:0 14px 40px rgba(0,0,0,.55),0 10px 30px rgba(255,61,71,.35)}
 
 @media (max-width:900px){
-  .hero{padding-top:100px}
-  .hero-in{grid-template-columns:1fr;gap:34px}
+  .hero{padding-top:76px}
+  .hero-in{grid-template-columns:1fr;grid-template-areas:'logo' 'text' 'pass';row-gap:20px}
+  .logo img{aspect-ratio:16/9;object-position:50% 45%}
+  .logo .cap{display:none}
+  .pass{margin:4px 0 0}
+  .inside{grid-template-columns:1fr}
   .nums{grid-template-columns:1fr 1fr}
   .tar{grid-template-columns:1fr}
-  .stud{grid-template-columns:1fr;padding:26px 22px}
-  .ok{width:64px;height:64px;font-size:28px;order:-1}
-  section{padding:60px 0}
   .mcta{display:block}
   .mcta.hide{display:none}
   footer{padding-bottom:96px}
 }
-@media (max-width:420px){
+@media (max-width:520px){
   .wrap{padding:0 16px}
-  .hdr .btn{padding:0 14px;font-size:13px}
-  .pass-f{grid-template-columns:1fr 1fr}
-  .pass-f div:last-child{display:none}
-  .tc b{font-size:20px}
+  .hdr .btn{padding:0 12px;font-size:13px}
+  .stud{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:18px}
+  .stud img{width:72px;height:72px}
+  .stud img{grid-row:auto}
+  .stud p{grid-column:1/-1}
+  .hero-cta .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hdr" data-hdr>
   <div class="wrap top">
-    <a class="brand" href="#top"><i></i>DENRO13</a>
+    <a class="brand" href="#top" aria-label="DENRO13, наверх"><img src="/assets/cm26/ri-club.webp" alt="" width="36" height="36"><div>DENRO13<span>RI CLUB</span></div></a>
     <a class="btn btn-red" href="#tariffs" data-cta>Выбрать тариф</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="glow gr"></div><div class="glow gt"></div><div class="grid-bg"></div>
+    <div class="glow gr"></div><div class="glow gt"></div>
     <div class="wrap hero-in">
-      <div>
-        <span class="tag mono"><b>●</b> КИБЕРПОНЕДЕЛЬНИК · 30.11</span>
-        <p class="kicker mono">Закрытый клуб рациональных инвесторов</p>
+      <div class="h-text">
+        <div class="strip mono"><span>Киберпонедельник</span><span>30.11</span><span>24 часа</span></div>
         <h1>Впервые открываю клуб <span>для всех</span></h1>
         <p class="lead">Раньше сюда попадали только мои ученики после обучения. Но сегодня <b>на 24 часа</b> я открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
         <div class="hero-cta">
@@ -252,40 +268,61 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
           <span class="from">от <b>30 €</b> в месяц · тестовый режим</span>
         </div>
       </div>
-      <div class="pass" aria-label="Время до закрытия набора">
-        <div class="pass-h"><span class="mono">BOARDING PASS</span><b>CYBER MONDAY</b></div>
-        <div class="pass-b">
-          <span class="mono st" data-pass-st>Посадка открыта</span>
-          <div class="big" data-pass-big>До закрытия</div>
-          <p data-pass-p>Набор в клуб открыт только 24 часа</p>
-          <div class="timer" data-timer>
-            <div class="tc"><b data-d>00</b><span>дней</span></div>
-            <div class="tc"><b data-h>00</b><span>часов</span></div>
-            <div class="tc"><b data-m>00</b><span>минут</span></div>
-            <div class="tc r"><b data-s>00</b><span>секунд</span></div>
-          </div>
-          <div class="perf"></div>
-          <div class="pass-f">
-            <div><span>КЛУБ</span><b>300+</b></div>
-            <div><span>ЦЕНА</span><b>от 30 €</b></div>
-            <div><span>ФОРМАТ</span><b>TELEGRAM</b></div>
+        <div class="logo">
+          <img src="/assets/cm26/ri-club.webp" alt="RI Club, закрытый клуб рациональных инвесторов" width="640" height="640">
+          <div class="cap mono"><span>Закрытый клуб</span><b>300+ участников</b></div>
+        </div>
+        <div class="pass" aria-label="Время до закрытия набора">
+          <div class="pass-h"><span class="mono">Boarding pass</span><b>CYBER MONDAY</b></div>
+          <div class="pass-b">
+            <span class="mono st" data-pass-st>Посадка открыта</span>
+            <div class="big" data-pass-big>До закрытия набора</div>
+            <div class="timer" data-timer>
+              <div class="tc"><b data-d>00</b><span>дней</span></div>
+              <div class="tc"><b data-h>00</b><span>часов</span></div>
+              <div class="tc"><b data-m>00</b><span>минут</span></div>
+              <div class="tc r"><b data-s>00</b><span>секунд</span></div>
+            </div>
+            <div class="pass-f">
+              <div><span>КЛУБ</span><b>RI CLUB</b></div>
+              <div><span>ЦЕНА</span><b>от 30 €</b></div>
+              <div><span>ГДЕ</span><b>TELEGRAM</b></div>
+            </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
   <section id="inside">
     <div class="wrap">
       <div class="sec-h"><span class="mono">01 · Что внутри</span><h2>Все, что нужно инвестору</h2></div>
-      <div class="feat">
-        <div class="f hl"><span class="n">01</span><h3>Я в клубе каждый день</h3><p>Читаю ветку и включаюсь в обсуждения. Если вопрос важен для всех, разбираю его подробно: текстом, голосом или отдельным постом.</p></div>
-        <div class="f"><span class="n">02</span><h3>Ежемесячный созвон</h3><p>Темы выбирают участники. Разбираем то, что волнует большинство, чтобы польза была каждому.</p></div>
-        <div class="f"><span class="n">03</span><h3>Комментарии по рынку</h3><p>Когда происходит что-то действительно важное, объясняю, что это значит для долгосрочного инвестора. Без лишнего шума.</p></div>
-        <div class="f"><span class="n">04</span><h3>Инвестиционные идеи</h3><p>Уже разобрано 30 акций и ETF, и весь архив доступен с первого дня.</p></div>
-        <div class="f"><span class="n">05</span><h3>Публичный портфель</h3><p>Каждый месяц инвестирую 500 € в бумаги, которые выбирает сообщество.</p></div>
-        <div class="f"><span class="n">06</span><h3>Сообщество 300+</h3><p>Опыт, брокеры, налоговые нюансы и ошибки, за которые уже заплатили другие. Здесь не стыдно задать «глупый» вопрос.</p></div>
-        <div class="f"><span class="n">07</span><h3>Small talk</h3><p>MacBook со скидкой, отель для питомца, пылесос или шины для машины: бытовые вопросы тоже не останутся без ответа.</p></div>
+      <div class="inside">
+        <div class="col">
+          <div class="f"><span class="n">01</span><h3>Я в клубе каждый день</h3><p>Читаю ветку и включаюсь в обсуждения. Если вопрос важен для всех, разбираю его подробно: текстом, голосом или отдельным постом.</p></div>
+          <div class="f"><span class="n">02</span><h3>Ежемесячный созвон</h3><p>Темы выбирают участники. Разбираем то, что волнует большинство, чтобы польза была каждому.</p></div>
+          <div class="f"><span class="n">03</span><h3>Комментарии по рынку</h3><p>Когда происходит что-то действительно важное, объясняю, что это значит для долгосрочного инвестора. Без лишнего шума.</p></div>
+          <figure class="shot">
+            <div class="sh mono"><i>#</i>Главная лента</div>
+            <div class="im"><img src="/assets/cm26/post.webp" alt="Пост «Итоги недели» в ветке Главная лента" width="760" height="860" loading="lazy"></div>
+            <figcaption>Так выглядят итоги недели в клубе</figcaption>
+          </figure>
+          <div class="f"><span class="n">04</span><h3>Инвестиционные идеи</h3><p>Уже разобрано 30 акций и ETF, и весь архив доступен с первого дня.</p></div>
+        </div>
+        <div class="col">
+          <div class="f"><span class="n">05</span><h3>Публичный портфель</h3><p>Каждый месяц инвестирую 500 € в бумаги, которые выбирает сообщество.</p></div>
+          <figure class="shot">
+            <div class="sh mono"><i>#</i>Публичный портфель</div>
+            <div class="im"><img src="/assets/cm26/chat.webp" alt="Обсуждение публичного портфеля в клубе" width="760" height="721" loading="lazy"></div>
+            <figcaption>Обсуждение публичного портфеля участниками</figcaption>
+          </figure>
+          <div class="f"><span class="n">06</span><h3>Сообщество 300+</h3><p>Опыт, брокеры, налоговые нюансы и ошибки, за которые уже заплатили другие. Здесь не стыдно задать «глупый» вопрос.</p></div>
+          <div class="f"><span class="n">07</span><h3>Small talk</h3><p>MacBook со скидкой, отель для питомца, пылесос или шины для машины: бытовые вопросы тоже не останутся без ответа.</p></div>
+          <figure class="shot">
+            <div class="sh mono"><i>#</i>Ветки клуба</div>
+            <div class="im"><img src="/assets/cm26/vetki.webp" alt="Ветки клуба в Telegram: Анонсы, Small Talk, Главная лента, Публичный портфель, Шопинг-лист, Полезные знания" width="760" height="893" loading="lazy"></div>
+            <figcaption>Закрытый Telegram-чат с ветками по темам</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -308,40 +345,43 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
       <div class="sec-h"><span class="mono">03 · Тарифы</span><h2>Выберите свой билет</h2><p>Тестовый запуск: в таком формате и по такой цене клуб открывается впервые и только на 60 дней.</p></div>
       <div class="tar">
         <div class="t">
-          <span class="lbl mono">Попробовать</span>
-          <h3>1 месяц</h3>
-          <div class="pr"><b>30 €</b></div>
-          <p>Доступ в клуб на декабрь, чтобы познакомиться с форматом.</p>
-          <a class="btn btn-line btn-block" data-buy="1m" href="#">Выбрать →</a>
+          <div class="lbl mono">Попробовать</div>
+          <div class="tb">
+            <div class="row"><h3>1 месяц</h3><div class="pr">30 €</div></div>
+            <p>Доступ в клуб на декабрь, чтобы познакомиться с форматом.</p>
+            <a class="btn buy ghost btn-block" data-buy="1m" href="#"><span class="bt">CARD Купить</span><span class="sum">30 €</span></a>
+          </div>
         </div>
         <div class="t best">
-          <span class="lbl mono">Выгоднее на 10 €</span>
-          <h3>2 месяца</h3>
-          <div class="pr"><b>50 €</b></div>
-          <p>Декабрь и январь в клубе.</p>
-          <a class="btn btn-red btn-block" data-buy="2m" href="#">Выбрать →</a>
+          <div class="lbl mono">Выгоднее на 10 €</div>
+          <div class="tb">
+            <div class="row"><h3>2 месяца</h3><div class="pr">50 €</div></div>
+            <p>Декабрь и январь в клубе.</p>
+            <a class="btn btn-red buy btn-block" data-buy="2m" href="#"><span class="bt">CARD Купить</span><span class="sum">50 €</span></a>
+          </div>
         </div>
         <div class="t meet">
-          <span class="lbl mono">С офлайн-встречей в Варшаве</span>
-          <h3>2 месяца + встреча в январе</h3>
-          <div class="pr"><b>99 €</b></div>
-          <p>Декабрь и январь в клубе плюс личная встреча со мной и участниками в Варшаве в январе.</p>
-          <a class="btn btn-line btn-block" data-buy="meet" href="#">Выбрать →</a>
+          <div class="lbl mono">С офлайн-встречей в Варшаве</div>
+          <div class="tb">
+            <div class="row"><h3>2 месяца + встреча в январе</h3><div class="pr">99 €</div></div>
+            <p>Декабрь и январь в клубе плюс личная встреча со мной и участниками в Варшаве в январе.</p>
+            <a class="btn buy ghost btn-block" data-buy="meet" href="#"><span class="bt">CARD Купить</span><span class="sum">99 €</span></a>
+          </div>
         </div>
       </div>
-      <p class="tnote" data-tnote>Оплата картой, Apple Pay или Google Pay через Stripe. После оплаты доступ придет в Telegram-боте.</p>
+      <p class="tnote" data-tnote><span>Оплата картой, Apple Pay или Google Pay через Stripe</span><span>Доступ придет в Telegram-боте</span></p>
     </div>
   </section>
 
   <section id="students">
     <div class="wrap">
       <div class="stud">
+        <img src="/assets/cm26/ri-club.webp" alt="" width="120" height="120" loading="lazy">
         <div>
-          <span class="mono" style="color:var(--mint)">04 · Для моих учеников</span>
-          <h2 style="margin-top:12px">Вы уже в клубе, и это не меняется</h2>
-          <p>Если вы уже покупали «Рационального инвестора» или «PRO Акции», на Черной пятнице или раньше, вы остаетесь в клубе бесплатно, как и прежде. Ничего оплачивать не нужно.</p>
+          <span class="mono">04 · Для моих учеников</span>
+          <h2>Вы уже в клубе, и это не меняется</h2>
         </div>
-        <div class="ok">✓</div>
+        <p>Если вы уже покупали курс «Рациональный инвестор» или «PRO Акции», на Черной пятнице или раньше, вы остаетесь в клубе бесплатно, как и прежде. <b>Ничего оплачивать не нужно.</b></p>
       </div>
     </div>
   </section>
@@ -350,7 +390,7 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
     <div class="wrap">
       <span class="mono" data-final-k>Посадка открыта только 30.11</span>
       <h2>Закрытый клуб рациональных инвесторов</h2>
-      <div class="hero-cta"><a class="btn btn-red" href="#tariffs" data-cta>Занять место в клубе</a></div>
+      <a class="btn btn-red" href="#tariffs" data-cta>Занять место в клубе</a>
     </div>
   </section>
 
@@ -358,7 +398,7 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
     <div class="wrap">
       <div class="sec-h"><span class="mono">Вопросы и ответы</span></div>
       <div class="faq">
-        <details><summary>Я уже учился у вас. Нужно ли платить за клуб?</summary><p>Нет. Если вы покупали «Рационального инвестора» или «PRO Акции», на Черной пятнице или раньше, вы остаетесь в клубе бесплатно, как и прежде.</p></details>
+        <details><summary>Я уже учился у вас. Нужно ли платить за клуб?</summary><p>Нет. Если вы покупали курс «Рациональный инвестор» или «PRO Акции», на Черной пятнице или раньше, вы остаетесь в клубе бесплатно, как и прежде.</p></details>
         <details><summary>Подойдет ли клуб, если я только начинаю?</summary><p>Да. Здесь не стыдно задать «глупый» вопрос: скорее всего, его уже задавали и на него уже ответили. А все важное я разбираю подробно, текстом, голосом или отдельным постом.</p></details>
         <details><summary>Где проходит общение?</summary><p>Закрытый Telegram-чат с ветками по темам.</p></details>
         <details><summary>Что будет, когда оплаченный период закончится?</summary><p>Это тестовый запуск всего на 2 месяца, и по его итогам мы решим, в каком формате клуб будет работать дальше.</p></details>
@@ -374,7 +414,7 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
     <span>DENRO13 · Закрытый клуб рациональных инвесторов</span>
     <nav><a href="/polityka-prywatnosci.html" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="/regulamin.html" target="_blank" rel="noopener">Regulamin</a></nav>
     <span>Denys Rodionenko Consulting · NIP 5223232709 · info@denro13.info</span>
-    <span class="disc">Не является индивидуальной инвестиционной рекомендацией</span>
+    <span>Не является индивидуальной инвестиционной рекомендацией</span>
   </div>
 </footer>
 
@@ -394,6 +434,7 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
     },
     analyticsUrl: '/.netlify/functions/track'
   };
+  var CARD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var q = new URLSearchParams(location.search);
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -411,11 +452,11 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
   }
   function px() { try { if (window.fbq) window.fbq.apply(null, arguments); } catch (x) {} }
 
-  // кнопки тарифов
   var price = { '1m': 30, '2m': 50, 'meet': 99 };
   $$('[data-buy]').forEach(function (a) {
-    var k = a.getAttribute('data-buy');
+    var k = a.getAttribute('data-buy'), bt = a.querySelector('.bt');
     if (phase === 'open') {
+      bt.innerHTML = CARD + 'Купить';
       a.href = C.links[k];
       a.addEventListener('click', function () {
         sheets('cm_click', k);
@@ -423,27 +464,23 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
       });
     } else {
       a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
-      a.textContent = phase === 'before' ? 'Откроется 30.11 в 12:00' : 'Набор закрыт';
+      bt.textContent = phase === 'before' ? 'Продажа с 30.11, 12:00' : 'Набор закрыт';
     }
   });
 
-  // тексты по фазе
   if (phase === 'before') {
     $('[data-pass-st]').textContent = 'Скоро посадка';
-    $('[data-pass-big]').textContent = 'До открытия';
-    $('[data-pass-p]').textContent = 'Набор в клуб откроется 30 ноября в 12:00 и будет открыт 24 часа';
-    $('[data-tnote]').textContent = 'Оплата откроется 30 ноября в 12:00 по Варшаве.';
+    $('[data-pass-big]').textContent = 'До открытия набора';
+    $('[data-tnote]').innerHTML = '<span>Оплата откроется 30 ноября в 12:00 по Варшаве</span>';
   } else if (phase === 'closed') {
     $('[data-pass-st]').textContent = 'Посадка завершена';
     $('[data-pass-big]').textContent = 'Набор закрыт';
-    $('[data-pass-p]').textContent = 'Тестовый набор в клуб завершен. Спасибо всем, кто с нами!';
     $('[data-timer]').hidden = true;
-    $('[data-tnote]').textContent = 'Набор завершился 1 декабря в 12:00. Ученики курсов остаются в клубе бесплатно.';
+    $('[data-tnote]').innerHTML = '<span>Набор завершился 1 декабря в 12:00. Ученики курсов остаются в клубе бесплатно.</span>';
     $('[data-final-k]').textContent = 'Набор завершен';
     $$('[data-cta]').forEach(function (a) { a.textContent = 'Тарифы'; });
   }
 
-  // таймер
   var target = phase === 'before' ? T0 : T1;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
@@ -455,7 +492,6 @@ footer{padding:36px 0 40px;border-top:1px solid var(--line);font-size:13px;color
   }
   tick(); setInterval(tick, 1000);
 
-  // шапка и плавающая кнопка
   var hdr = $('[data-hdr]'), mcta = $('[data-mcta]'), tar = $('#tariffs');
   function onScroll() {
     hdr.classList.toggle('scrolled', window.scrollY > 20);
