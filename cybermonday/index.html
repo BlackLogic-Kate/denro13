@@ -144,7 +144,7 @@ h1 span{color:var(--red)}
 
 
 /* первый экран: Cyber Monday, глитч */
-.cy{position:relative;overflow:hidden;padding:44px 0 40px;background:radial-gradient(ellipse at 50% 0%,#1a1440 0%,#0b0e10 60%)}
+.hero.cy{position:relative;overflow:hidden;padding:16px 0 40px;background:radial-gradient(ellipse at 50% 0%,#1a1440 0%,#0b0e10 60%)}
 .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
 .gbs{position:absolute;left:0;right:0;top:0;height:clamp(300px,42vw,440px);pointer-events:none}
 .gb{position:absolute;height:8px;opacity:.85;pointer-events:none;animation:gbm 6s steps(1) infinite}
@@ -152,11 +152,11 @@ h1 span{color:var(--red)}
 .gb:nth-of-type(2n){animation-delay:-2s}.gb:nth-of-type(3n){animation-delay:-4s}
 @keyframes gbm{0%,100%{transform:translateX(0)}20%{transform:translateX(24px)}40%{transform:translateX(-14px);opacity:.3}60%{transform:translateX(6px)}}
 .cy-in{position:relative;z-index:1;text-align:center}
-.cy-bar-w{position:relative;z-index:1;margin-bottom:34px}
+.cy-bar-w{position:relative;z-index:1;margin-bottom:6px}
 .g-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 17px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#fff}
 .g-brand b{color:#27f0ff}.g-brand i,.g-cm i{font-style:normal;opacity:.7}
 .g-cm{color:#ff4fc0}
-@media (max-width:520px){.g-bar{font-size:14px;letter-spacing:.02em}.cy-bar-w{margin-bottom:26px}}
+@media (max-width:520px){.g-bar{font-size:14px;letter-spacing:.02em}.cy-bar-w{margin-bottom:4px}}
 .cy-top{margin:0 0 6px;font:700 13px 'Silkscreen',monospace;letter-spacing:.2em;color:#27f0ff}
 .glitch{display:flex;flex-direction:column;align-items:center;font:900 clamp(56px,15vw,170px)/.92 'Unbounded',sans-serif;letter-spacing:-.01em;color:#fff;text-transform:uppercase}
 .glitch span{position:relative;display:block;background:repeating-linear-gradient(0deg,#fff 0 6px,rgba(255,255,255,.55) 6px 8px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -190,7 +190,7 @@ h1 span{color:var(--red)}
 .term .tc.r{border-color:rgba(255,47,179,.6);background:rgba(255,47,179,.1)}
 .term .tc.r b{color:#ff2fb3;text-shadow:none}
 @media (max-width:900px){
-  .cy{padding-top:28px}
+  .hero.cy{padding-top:12px}
   .cy-grid{gap:22px;margin-top:22px}
   .cy .hero-cta{align-self:stretch}
   .hero-cta .btn{width:100%}
@@ -420,12 +420,8 @@ summary::after{color:#27f0ff;border-radius:0}
   <section class="hero cy" data-hero>
     <div class="scan"></div>
     <div class="gbs" aria-hidden="true">
-      <i class="gb" style="top:8%;left:6%;width:90px;background:#3a3bff"></i>
-      <i class="gb" style="top:14%;left:62%;width:140px;background:#ff2fb3"></i>
-      <i class="gb" style="top:20%;left:30%;width:60px;background:#27f0ff"></i>
       <i class="gb" style="top:62%;left:-10px;width:120px;background:#27f0ff"></i>
       <i class="gb" style="top:70%;right:3%;width:70px;background:#ff2fb3"></i>
-      <i class="gb thin" style="top:3%;left:40%;width:220px;background:#ff3d47"></i>
     </div>
     <div class="wrap cy-bar-w">
       <div class="g-bar">
@@ -443,11 +439,6 @@ summary::after{color:#27f0ff;border-radius:0}
           <p class="kicker mono">Раньше только для моих учеников</p>
           <h2 class="cy-h">Клуб открыт <span>для всех</span></h2>
           <p class="lead">Закрытый клуб рациональных инвесторов. Сегодня <b>на 24 часа</b> открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
-          <div class="cy-prices">
-            <a class="cp" href="#tariffs" data-cta><b>30 €</b><small>1 месяц</small></a>
-            <a class="cp c" href="#tariffs" data-cta><b>50 €</b><small>2 месяца</small></a>
-            <a class="cp p" href="#tariffs" data-cta><b>99 €</b><small>2 месяца + Варшава</small></a>
-          </div>
           <div class="hero-cta">
             <a class="btn btn-cy" href="#tariffs" data-cta>Выбрать тариф</a>
             <span class="from">от <b>30 €</b> в месяц*<br>*тестовый режим</span>
