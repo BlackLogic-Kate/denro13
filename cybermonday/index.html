@@ -172,7 +172,7 @@ h1 span{color:var(--red)}
 .cy-text{display:flex;flex-direction:column;align-items:center;max-width:640px}
 .term{width:100%;max-width:460px;text-align:left}
 .cy-h{font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.02}
-.cy-h span{color:#27f0ff}
+.cy-h span{color:#27f0ff;white-space:nowrap}
 .cy .lead{margin:12px auto 0;max-width:500px;font:400 15px/1.4 'Onest',sans-serif;letter-spacing:-.005em;color:var(--soft);text-wrap:pretty}
 .cy .hero-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
 .cy .btn-cy{min-width:280px}
@@ -196,6 +196,25 @@ h1 span{color:var(--red)}
   .hero-cta .btn{width:100%}
 }
 @media (max-width:420px){.cy-sub::before,.cy-sub::after{width:14px;margin:0 8px}.term .tc b{font-size:24px}}
+
+/* цены, Денис, созвон */
+.cy-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px;margin-top:18px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid rgba(255,255,255,.28);background:rgba(8,10,26,.6);color:#fff;text-decoration:none}
+.cp b{font:900 22px/1.05 'Unbounded',sans-serif}
+.cp small{font:500 12px/1.25 'JetBrains Mono',monospace;color:var(--soft);text-align:center}
+.cp.c{border-color:#27f0ff}.cp.c b{color:#27f0ff}
+.cp.p{border-color:#ff2fb3}.cp.p b{color:#ff2fb3}
+.stage{position:relative;width:100%;max-width:460px}
+.stage::before{content:'';position:absolute;left:50%;top:8%;width:78%;height:60%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,47,179,.35),rgba(39,240,255,.12) 60%,transparent);pointer-events:none}
+.den{position:relative;display:block;width:80%;height:auto;margin:0 auto -150px;filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 18px rgba(39,240,255,.25))}
+.stage .term{position:relative;z-index:1}
+.shot.call .cv{background:#000}
+.shot.call .cv img{display:block;width:100%;height:auto}
+.cbar{display:flex;justify-content:space-around;align-items:center;gap:4px;padding:9px 8px;background:#0b0d1c;border-top:1px solid rgba(39,240,255,.25);font:500 11px 'JetBrains Mono',monospace;color:var(--soft)}
+.cbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cbar .x{padding:6px 10px;background:#e5484d;color:#fff;font-weight:700}
+@media (max-width:420px){.den{margin-bottom:-120px}.cbar{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.gb,.glitch span::before,.glitch span::after{animation:none!important}}
 
 /* секции без больших отступов */
@@ -380,14 +399,21 @@ summary::after{color:#27f0ff;border-radius:0}
       <p class="cy-sub">30.11 · 24 ЧАСА</p>
       <div class="cy-grid">
         <div class="cy-text">
-          <p class="kicker mono">Закрытый клуб рациональных инвесторов</p>
-          <h2 class="cy-h">Впервые открываю клуб <span>для всех</span></h2>
-          <p class="lead">Раньше сюда попадали только мои ученики после обучения. Но сегодня <b>на 24 часа</b> я открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
+          <p class="kicker mono">Раньше только для моих учеников</p>
+          <h2 class="cy-h">Клуб открыт <span>для всех</span></h2>
+          <p class="lead">Закрытый клуб рациональных инвесторов. Сегодня <b>на 24 часа</b> открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
+          <div class="cy-prices">
+            <a class="cp" href="#tariffs" data-cta><b>30 €</b><small>1 месяц</small></a>
+            <a class="cp c" href="#tariffs" data-cta><b>50 €</b><small>2 месяца</small></a>
+            <a class="cp p" href="#tariffs" data-cta><b>99 €</b><small>2 месяца + Варшава</small></a>
+          </div>
           <div class="hero-cta">
             <a class="btn btn-cy" href="#tariffs" data-cta>Выбрать тариф</a>
             <span class="from">от <b>30 €</b> в месяц · тестовый режим</span>
           </div>
         </div>
+        <div class="stage">
+        <img class="den" src="/assets/cm26/denis.webp" alt="Денис Родионенко" width="720" height="829">
         <div class="term" aria-label="Время до закрытия набора">
           <div class="term-h"><span>RI CLUB</span><span>30.11</span></div>
           <div class="term-b">
@@ -401,6 +427,7 @@ summary::after{color:#27f0ff;border-radius:0}
             </div>
             <p class="term-p" data-pass-p>Набор в клуб открыт только 24 часа</p>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -418,6 +445,17 @@ summary::after{color:#27f0ff;border-radius:0}
             <figcaption>Закрытый Telegram-чат с ветками по темам</figcaption>
           </figure>
           <div class="f"><span class="n">02</span><h3>Ежемесячный созвон</h3><p>Темы выбирают участники. Разбираем то, что волнует большинство, чтобы польза была каждому.</p></div>
+          <figure class="shot call">
+            <div class="sh mono"><i>#</i>Созвон клуба</div>
+            <div class="cv"><img src="/assets/cm26/call.webp" alt="Денис на онлайн-созвоне клуба" width="960" height="542" loading="lazy"></div>
+            <div class="cbar" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Звук</span>
+              <span><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg>Видео</span>
+              <span><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/></svg>Участники</span>
+              <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Чат</span>
+              <span class="x">Выйти</span>
+            </div>
+          </figure>
           <div class="f"><span class="n">03</span><h3>Комментарии по рынку</h3><p>Когда происходит что-то действительно важное, объясняю, что это значит для долгосрочного инвестора. Без лишнего шума.</p></div>
           <figure class="shot">
             <div class="sh mono"><i>#</i>Главная лента</div>
@@ -473,7 +511,7 @@ summary::after{color:#27f0ff;border-radius:0}
       <div class="pick">
         <button type="button" class="opt" data-opt="1m" data-sum="30" data-nm="1 месяц" aria-pressed="false"><i class="rd"></i><b>1 месяц</b><small>Клуб на декабрь</small><span class="op">30 €</span></button>
         <button type="button" class="opt" data-opt="2m" data-sum="50" data-nm="2 месяца" aria-pressed="true"><span class="tag">Выгоднее на 10 €</span><i class="rd"></i><b>2 месяца</b><small>Клуб на декабрь и январь</small><span class="op">50 €<span>25 € в месяц</span></span></button>
-        <button type="button" class="opt" data-opt="meet" data-sum="99" data-nm="2 месяца + встреча" aria-pressed="false"><span class="tag pk">С офлайн-встречей</span><i class="rd"></i><b>2 месяца + встреча</b><small>Декабрь и январь в клубе плюс личная встреча в Варшаве в январе</small><span class="op">99 €</span></button>
+        <button type="button" class="opt" data-opt="meet" data-sum="99" data-nm="2 месяца + встреча" aria-pressed="false"><span class="tag pk">С офлайн-встречей</span><i class="rd"></i><b>2 месяца + встреча</b><small>Декабрь и январь в клубе + личная встреча в Варшаве в январе</small><span class="op">99 €</span></button>
         <a class="go" data-go href="#">Купить 2 месяца за 50 €</a>
       </div>
       <p class="tnote" data-tnote>Кнопка откроет Telegram-бот: там подтверждаете тариф и оплачиваете картой. Доступ в клуб бот пришлет сразу после оплаты.</p>
