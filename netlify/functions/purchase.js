@@ -31,6 +31,13 @@ function liqProduct(body) {
   return { value: paid + (b ? LIQ.bonus : 0), currency: 'EUR', content_name: 'BF26 Likvidaciya' + (t27 ? ' 27.11 ' : ' ') + LIQ.name[o] + ' (' + m + (b ? ', +Lizing' : '') + ')' };
 }
 
+// Кибер-понедельник 2026: закрытый клуб, тариф t = 1m | 2m | meet
+const CLUB = {
+  '1m':  { value: 30, currency: 'EUR', content_name: 'CM26 Klub 1 mesiac' },
+  '2m':  { value: 50, currency: 'EUR', content_name: 'CM26 Klub 2 mesiaca' },
+  meet:  { value: 99, currency: 'EUR', content_name: 'CM26 Klub 2 mesiaca + vstrecha Varshava' },
+};
+
 const crypto = require('crypto');
 
 exports.handler = async function (event) {
@@ -56,8 +63,10 @@ exports.handler = async function (event) {
   let body = {};
   try { body = JSON.parse(event.body || '{}'); } catch (e) {}
 
-  const product  = body.product === 'liq' ? (liqProduct(body) || PRODUCTS.mini)
+  const product  = body.product === 'club' ? (Object.prototype.hasOwnProperty.call(CLUB, body.t) ? CLUB[body.t] : null)
+                 : body.product === 'liq' ? (liqProduct(body) || PRODUCTS.mini)
                  : Object.prototype.hasOwnProperty.call(PRODUCTS, body.product) ? PRODUCTS[body.product] : PRODUCTS.mini;
+  if (!product) return { statusCode: 200, headers, body: JSON.stringify({ status: 'skipped' }) };
   const eventId  = body.event_id || crypto.randomUUID();
   const fbp      = body.fbp || null;
   const fbc      = body.fbc || null;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* BF26: пока идет распродажа 27.11 12:00 – 28.11 12:00 (Варшава), лист ожидания ведет на страницу ликвидации. Метки рекламы сохраняются. */
-(function(){var n=Date.now();if(n>=Date.parse('2026-11-27T12:00:00+01:00')&&n<Date.parse('2026-11-28T12:00:00+01:00')){var q=location.search;if(!/[?&]utm_source=/.test(q))q+=(q?'&':'?')+'utm_source=warmbf';location.replace('/likvidaciya/'+q+location.hash);}})();
+(function(){var n=Date.now(),go=function(path){var q=location.search;if(!/[?&]utm_source=/.test(q))q+=(q?'&':'?')+'utm_source=warmbf';location.replace(path+q+location.hash);};if(n>=Date.parse('2026-11-27T12:00:00+01:00')&&n<Date.parse('2026-11-28T12:00:00+01:00'))go('/likvidaciya/');else if(n>=Date.parse('2026-11-30T12:00:00+01:00'))go('/cybermonday/');})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0e10">
@@ -403,6 +403,7 @@ var CONFIG = {
   var start = +new Date(CONFIG.start);
   function tick() {
     var l = Math.max(0, start - Date.now());
+    if (l === 0 && !window.__cmGo) { window.__cmGo = 1; setTimeout(function () { location.reload(); }, Math.random() * 1500); }   // 30.11 12:00: открытая вкладка уходит на /cybermonday/
     var v = { d: Math.floor(l / 864e5), h: Math.floor(l / 36e5) % 24, m: Math.floor(l / 6e4) % 60, s: Math.floor(l / 1e3) % 60 };
     ['d', 'h', 'm', 's'].forEach(function (k) { $$('[data-' + k + ']').forEach(function (el) { el.textContent = pad(v[k]); }); });
   }
