@@ -378,6 +378,15 @@ h2{text-shadow:-2px 0 rgba(39,240,255,.55),2px 0 rgba(255,47,179,.55)}
 .btn-red:hover{color:#080a1a;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff2fb3}
 .f{border-color:var(--line);background:linear-gradient(180deg,#0e1335,#0b0f2a)}
 .f .n{font:700 13px 'Silkscreen',monospace;color:#27f0ff}
+/* компьютер: «Что внутри» рядами — текст слева, картинка справа, на одном уровне */
+@media (min-width:901px){
+  #inside .inside{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 36px;align-items:center;max-width:1040px;margin:0 auto}
+  #inside .col{display:contents}
+  #inside .f{padding:28px}
+  #inside .f h3{font-size:24px}
+  #inside .f p{font-size:16px}
+  #inside .lap{padding:0}
+}
 .shot{border-color:rgba(39,240,255,.35)}
 .shot .sh{background:#27f0ff;color:#080a1a;font-family:'Silkscreen',monospace}
 .shot .sh i{color:#ff2fb3}
