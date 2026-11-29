@@ -214,7 +214,7 @@ h1 span{color:var(--red)}
 .cy .cy-card .hero-cta{align-items:center}
 .cy .from{line-height:1.5}
 .cy-tw{display:flex;flex-direction:column}
-.cy .term{max-width:none;flex:1;display:flex;flex-direction:column}
+.cy .term{max-width:none;flex:1;display:flex;flex-direction:column;border-color:rgba(255,47,179,.55);background:linear-gradient(160deg,rgba(255,47,179,.14),rgba(58,59,255,.10) 55%,rgba(8,10,26,.85));box-shadow:0 0 50px rgba(255,47,179,.12)}
 .cy .term-b{flex:1;display:flex;flex-direction:column;justify-content:center}
 .den{display:block;height:auto;filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 22px rgba(255,47,179,.25))}
 .den-a{width:min(74%,330px);margin:-6px auto -72px;-webkit-mask-image:linear-gradient(#000 55%,transparent 92%);mask-image:linear-gradient(#000 55%,transparent 92%)}
@@ -420,6 +420,9 @@ summary::after{color:#27f0ff;border-radius:0}
   <section class="hero cy" data-hero>
     <div class="scan"></div>
     <div class="gbs" aria-hidden="true">
+      <i class="gb" style="top:15%;left:-10px;width:90px;background:#27f0ff"></i>
+      <i class="gb" style="top:24%;right:-6px;width:110px;background:#3a3bff"></i>
+      <i class="gb thin" style="top:34%;left:4%;width:160px;background:#ff3d47"></i>
       <i class="gb" style="top:62%;left:-10px;width:120px;background:#27f0ff"></i>
       <i class="gb" style="top:70%;right:3%;width:70px;background:#ff2fb3"></i>
     </div>
@@ -441,13 +444,12 @@ summary::after{color:#27f0ff;border-radius:0}
           <p class="lead">Закрытый клуб рациональных инвесторов. Сегодня <b>на 24 часа</b> открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
           <div class="hero-cta">
             <a class="btn btn-cy" href="#tariffs" data-cta>Выбрать тариф</a>
-            <span class="from">от <b>30 €</b> в месяц*<br>*тестовый режим</span>
+            <span class="from">*от <b>30 €</b> в месяц · тестовый режим</span>
           </div>
         </div>
         <div class="cy-tw">
         <img class="den den-b" src="/assets/cm26/denis.webp" alt="" width="720" height="829" aria-hidden="true">
         <div class="term" aria-label="Время до закрытия набора">
-          <div class="term-h"><span>RI CLUB</span><span>30.11</span></div>
           <div class="term-b">
             <p class="term-st" data-pass-st>&gt; НАБОР ОТКРЫТ</p>
             <p class="term-big" data-pass-big>До закрытия</p>
