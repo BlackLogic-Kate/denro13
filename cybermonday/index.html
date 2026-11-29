@@ -204,25 +204,34 @@ h1 span{color:var(--red)}
 .cp small{font:500 12px/1.25 'JetBrains Mono',monospace;color:var(--soft);text-align:center}
 .cp.c{border-color:#27f0ff}.cp.c b{color:#27f0ff}
 .cp.p{border-color:#ff2fb3}.cp.p b{color:#ff2fb3}
-/* первый экран: заголовок + Денис, на компьютере две колонки */
-.cy .cy-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"head den" "rest rest" "term term";gap:0 10px;align-items:end;text-align:left}
-.cy-head{grid-area:head;align-self:center;padding-bottom:8px}
-.cy .cy-head .kicker{margin:0 0 8px}
-.cy .cy-h{font-size:clamp(30px,8.4vw,40px);line-height:1.04}
-.den{grid-area:den;display:block;width:100%;height:auto;max-height:300px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 18px rgba(39,240,255,.3))}
-.cy-rest{grid-area:rest;display:flex;flex-direction:column;align-items:stretch}
-.cy .cy-rest .lead{margin:6px 0 0;max-width:none}
+/* первый экран: два блока под CYBER MONDAY; Денис: вариант A (за заголовком) или B (над таймером) */
+.cy .cy-grid{display:flex;flex-direction:column;gap:16px;margin-top:26px;text-align:left;align-items:stretch}
+.cy-card{padding:22px 18px;border:1px solid rgba(39,240,255,.35);background:rgba(8,10,26,.72)}
+.cy .cy-card .kicker{margin:0 0 8px}
+.cy .cy-h{font-size:clamp(32px,9vw,46px);line-height:1.04}
+.cy .cy-card .lead{margin:12px 0 0;max-width:none;text-align:left}
 .cy .cy-prices{max-width:none}
-.cy .term{grid-area:term;max-width:none;margin-top:26px}
+.cy .cy-card .hero-cta{align-items:stretch}
+.cy .from{line-height:1.5}
+.cy-tw{display:flex;flex-direction:column}
+.cy .term{max-width:none;flex:1;display:flex;flex-direction:column}
+.cy .term-b{flex:1;display:flex;flex-direction:column;justify-content:center}
+.den{display:block;height:auto;filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 22px rgba(255,47,179,.25))}
+.den-a{width:min(74%,330px);margin:-6px auto -118px;-webkit-mask-image:linear-gradient(#000 55%,transparent 92%);mask-image:linear-gradient(#000 55%,transparent 92%)}
+.cy-top,.cy .glitch,.cy-sub{position:relative;z-index:1}
+.den-b{display:none}
+.hero.vb .den-a{display:none}
+.hero.vb .den-b{display:block;width:min(66%,300px);margin:0 auto -96px;position:relative;z-index:0}
+.hero.vb .cy-tw .term{position:relative;z-index:1}
+.hero.vb .cy-tw{order:-1}
 @media (min-width:901px){
-  .cy .cy-grid{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto 1fr;grid-template-areas:"head den" "rest den" "rest term";gap:0 72px;margin-top:44px;align-items:start}
-  .cy-head{align-self:end}
-  .cy .cy-h{font-size:clamp(40px,4.4vw,60px)}
-  .cy .cy-rest .lead{font-size:17px;max-width:560px}
-  .cy .cy-prices{max-width:520px}
-  .cy .hero-cta{align-items:flex-start}
-  .den{max-height:none;width:78%;justify-self:center;align-self:end;margin-bottom:-150px;position:relative;z-index:0;-webkit-mask-image:none;mask-image:none}
-  .cy .term{margin-top:0;position:relative;z-index:1}
+  .cy .cy-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .cy-card{padding:30px 30px}
+  .cy .cy-h{font-size:clamp(40px,3.8vw,54px)}
+  .cy .cy-card .hero-cta{align-items:flex-start}
+  .den-a{width:300px;margin-bottom:-120px}
+  .hero.vb .cy-tw{order:0}
+  .hero.vb .den-b{width:260px;margin:-40px auto -90px}
 }
 /* созвон: мокап ноутбука с Zoom */
 .lap{margin:4px 0 6px;padding:0 4%}
@@ -406,7 +415,7 @@ summary::after{color:#27f0ff;border-radius:0}
 <body>
 
 <main id="top">
-  <section class="hero cy">
+  <section class="hero cy" data-hero>
     <div class="scan"></div>
     <div class="gbs" aria-hidden="true">
       <i class="gb" style="top:8%;left:6%;width:90px;background:#3a3bff"></i>
@@ -423,16 +432,14 @@ summary::after{color:#27f0ff;border-radius:0}
       </div>
     </div>
     <div class="wrap cy-in">
+      <img class="den den-a" src="/assets/cm26/denis.webp" alt="Денис Родионенко" width="720" height="829">
       <p class="cy-top">DENRO13 PRESENTS</p>
       <h1 class="glitch" aria-label="Cyber Monday"><span data-t="CYBER">CYBER</span><span data-t="MONDAY">MONDAY</span></h1>
       <p class="cy-sub">30.11 · 24 ЧАСА</p>
       <div class="cy-grid">
-        <div class="cy-head">
+        <div class="cy-card">
           <p class="kicker mono">Раньше только для моих учеников</p>
           <h2 class="cy-h">Клуб открыт <span>для всех</span></h2>
-        </div>
-        <img class="den" src="/assets/cm26/denis.webp" alt="Денис Родионенко" width="720" height="829">
-        <div class="cy-rest">
           <p class="lead">Закрытый клуб рациональных инвесторов. Сегодня <b>на 24 часа</b> открываю двери для всех, кто хочет инвестировать вместе с единомышленниками.</p>
           <div class="cy-prices">
             <a class="cp" href="#tariffs" data-cta><b>30 €</b><small>1 месяц</small></a>
@@ -441,9 +448,11 @@ summary::after{color:#27f0ff;border-radius:0}
           </div>
           <div class="hero-cta">
             <a class="btn btn-cy" href="#tariffs" data-cta>Выбрать тариф</a>
-            <span class="from">от <b>30 €</b> в месяц · тестовый режим</span>
+            <span class="from">от <b>30 €</b> в месяц*<br>*тестовый режим</span>
           </div>
         </div>
+        <div class="cy-tw">
+        <img class="den den-b" src="/assets/cm26/denis.webp" alt="" width="720" height="829" aria-hidden="true">
         <div class="term" aria-label="Время до закрытия набора">
           <div class="term-h"><span>RI CLUB</span><span>30.11</span></div>
           <div class="term-b">
@@ -458,7 +467,9 @@ summary::after{color:#27f0ff;border-radius:0}
             <p class="term-p" data-pass-p>Набор в клуб открыт только 24 часа</p>
           </div>
         </div>
+        </div>
       </div>
+    </div>
   </section>
 
 <section id="inside">
@@ -692,5 +703,6 @@ summary::after{color:#27f0ff;border-radius:0}
   px('track', 'ViewContent', { content_name: 'CM26 club page' });
 })();
 </script>
+<script>try{if(new URLSearchParams(location.search).get('v')==='b')document.querySelector('[data-hero]').classList.add('vb')}catch(e){}</script>
 </body>
 </html>
