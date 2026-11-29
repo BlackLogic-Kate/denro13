@@ -225,15 +225,32 @@ h1 span{color:var(--red)}
 .hero.vb .den-b{display:block;width:min(66%,300px);margin:0 auto -96px;position:relative;z-index:0}
 .hero.vb .cy-tw .term{position:relative;z-index:1}
 .hero.vb .cy-tw{order:-1}
+/* компьютер: слева заголовок, текст и таймер-строка, справа большой Денис */
 @media (min-width:901px){
-  .cy .cy-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
-  .cy-card{padding:30px;text-align:left;border:1px solid rgba(39,240,255,.35);background:rgba(8,10,26,.72)}
-  .cy .cy-card .lead{margin-left:0}
-  .cy .cy-h{font-size:clamp(40px,3.8vw,54px)}
-  .cy .cy-card .hero-cta{align-items:flex-start}
-  .den-a{width:300px;margin-bottom:-80px}
-  .hero.vb .cy-tw{order:0}
-  .hero.vb .den-b{width:260px;margin:-40px auto -90px}
+  .hero.cy{padding-bottom:0}
+  .cy .cy-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:24px;align-items:start;text-align:left}
+  .cy .cy-in > *{grid-column:1}
+  .cy .cy-grid{display:contents}
+  .den-a{grid-column:2!important;grid-row:1 / span 6;align-self:end;justify-self:center;width:100%;max-width:520px;margin:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 0 1px rgba(39,240,255,.9)) drop-shadow(0 0 40px rgba(255,47,179,.35))}
+  .cy .cy-top{margin:34px 0 10px;justify-self:start}
+  .cy .glitch{align-items:flex-start;font-size:clamp(84px,8.6vw,124px)}
+  .cy-sub{text-align:left;margin-top:16px}
+  .cy-sub::before{display:none}
+  .cy-card{text-align:left;margin-top:30px}
+  .cy .cy-card .kicker{margin:0 0 8px}
+  .cy .cy-h{font-size:clamp(36px,3.4vw,48px)}
+  .cy .cy-card .lead{margin:12px 0 0;max-width:540px;font-size:17px}
+  .cy .cy-card .hero-cta{flex-direction:row;align-items:center;gap:18px;margin-top:24px}
+  .cy .cy-card .from{text-align:left}
+  .cy-tw{margin:28px 0 48px}
+  .cy .term{background:none;border:0;box-shadow:none;display:block}
+  .cy .term-b{padding:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:18px}
+  .cy .term-st,.cy .term-p{display:none}
+  .cy .term-big{margin:0;font:700 13px/1.35 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff4fc0;width:auto;text-align:left}
+  .cy .term .timer{display:flex;gap:8px;margin:0}
+  .cy .term .tc{width:78px;padding:8px 0 6px;background:rgba(13,16,48,.7);border:1px solid rgba(39,240,255,.35)}
+  .cy .term .tc b{font-size:28px}
+  .cy .term .tc span{font-size:11px}
 }
 /* созвон: мокап ноутбука с Zoom */
 .lap{margin:4px 0 6px;padding:0 4%}
