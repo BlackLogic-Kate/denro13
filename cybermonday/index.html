@@ -309,34 +309,27 @@ summary::after{color:#27f0ff;border-radius:0}
 .tnote{margin-top:12px;font-size:12px;max-width:760px;text-align:left}
 
 /* тарифы: билеты */
-.tks{display:flex;flex-direction:column;gap:10px;max-width:760px}
-.tk{--s:128px;position:relative;display:flex;min-height:132px;background:#10163c;color:var(--text);
-  -webkit-mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
-          mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
-.tk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:14px 14px 14px 16px;border-left:4px solid #3a3bff}
-.tk-lbl{font:700 11px 'Silkscreen',monospace;letter-spacing:.1em;color:#9fa8ff;text-transform:uppercase}
-.tk h3{font-size:17px;line-height:1.2}
-.tk p{margin:2px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}
-.tk-stub{flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 10px;border-left:2px dashed rgba(255,255,255,.25);text-align:center}
-.tk-no{font:400 10px 'Silkscreen',monospace;letter-spacing:.12em;color:var(--muted)}
-.tk-pr{font:700 30px/1 'Silkscreen',monospace;color:#fff;text-shadow:2px 0 #ff2fb3,-2px 0 #27f0ff}
-.tk-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;background:#27f0ff;color:#080a1a;font:700 14px 'Onest',sans-serif;text-decoration:none;box-shadow:3px 3px 0 #ff2fb3}
-.tk-buy:hover{color:#080a1a;transform:translate(-1px,-1px)}
-.tk-buy.off{background:#2a2f55;color:var(--muted);box-shadow:none;pointer-events:none;font-size:12px}
-.tk.best{background:#27f0ff;color:#080a1a}
-.tk.best .tk-main{border-left-color:#ff2fb3}
-.tk.best .tk-lbl{color:#c4128a}
-.tk.best p{color:#0c2a33}
-.tk.best .tk-stub{border-left-color:rgba(8,10,26,.35)}
-.tk.best .tk-no{color:#0c2a33}
-.tk.best .tk-pr{color:#080a1a;text-shadow:2px 0 #ff2fb3}
-.tk.best .tk-buy{background:#080a1a;color:#27f0ff}
-.tk.best .tk-buy:hover{color:#27f0ff}
-.tk.meet .tk-main{border-left-color:#ff2fb3}
-.tk.meet .tk-lbl{color:#ff7fd0}
-.tk.meet .tk-stub{background:rgba(255,47,179,.14)}
-@media (min-width:700px){.tk{--s:180px;min-height:140px}.tk h3{font-size:20px}.tk p{font-size:14px}.tk-pr{font-size:38px}}
-@media (max-width:380px){.tk{--s:112px}.tk-pr{font-size:26px}}
+#tariffs .sec-h{margin-bottom:14px}
+#tariffs .sec-h p{font-size:15px;line-height:1.4}
+.tks{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.tk{--s:118px;position:relative;display:flex;min-height:128px;background:#141a46;color:var(--text);
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 9px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
+.tk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 14px}
+.tk-lbl{align-self:flex-start;font:700 11px/1 'Onest',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fe9f2}
+.tk h3{font-size:18px;line-height:1.2}
+.tk p{margin:0;font-size:13px;line-height:1.4;color:var(--soft)}
+.tk-stub{flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 10px;border-left:2px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.tk-no{display:none}
+.tk-pr{font:900 28px/1 'Unbounded',sans-serif;color:#fff;white-space:nowrap}
+.tk-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;background:#27f0ff;color:#080a1a;font:700 15px 'Onest',sans-serif;text-decoration:none}
+.tk-buy:hover{color:#080a1a;background:#7ff6ff}
+.tk-buy.off{background:#2a2f55;color:var(--muted);pointer-events:none;font-size:12px}
+.tk.best{background:#1b2363;box-shadow:inset 0 0 0 2px #27f0ff}
+.tk.best .tk-lbl{padding:4px 7px;background:#27f0ff;color:#080a1a}
+.tk.meet .tk-lbl{color:#ff8fd6}
+@media (min-width:700px){.tk{--s:170px;min-height:136px}.tk h3{font-size:21px}.tk p{font-size:14px}.tk-pr{font-size:36px}.tk-main{padding:18px 22px}}
+@media (max-width:380px){.tk{--s:104px}.tk-pr{font-size:24px}}
 </style>
 </head>
 <body>
