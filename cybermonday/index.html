@@ -306,30 +306,24 @@ h2{text-shadow:-2px 0 rgba(39,240,255,.55),2px 0 rgba(255,47,179,.55)}
 .stud .mono{font:700 13px 'Silkscreen',monospace;color:#27f0ff}
 summary::after{color:#27f0ff;border-radius:0}
 .mcta .btn{box-shadow:4px 4px 0 #ff2fb3,0 14px 40px rgba(0,0,0,.6)}
-.tnote{margin-top:12px;font-size:12px;max-width:760px;text-align:left}
+.tnote{margin-top:12px;font-size:13px;text-align:center}
 
-/* тарифы: билеты */
-#tariffs .sec-h{margin-bottom:14px}
-#tariffs .sec-h p{font-size:15px;line-height:1.4}
-.tks{display:flex;flex-direction:column;gap:12px;max-width:760px}
-.tk{--s:118px;position:relative;display:flex;min-height:128px;background:#141a46;color:var(--text);
-  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
-          mask:radial-gradient(circle 9px at calc(100% - var(--s)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--s)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
-.tk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px 14px}
-.tk-lbl{align-self:flex-start;font:700 11px/1 'Onest',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fe9f2}
-.tk h3{font-size:18px;line-height:1.2}
-.tk p{margin:0;font-size:13px;line-height:1.4;color:var(--soft)}
-.tk-stub{flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 10px;border-left:2px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
-.tk-no{display:none}
-.tk-pr{font:900 28px/1 'Unbounded',sans-serif;color:#fff;white-space:nowrap}
-.tk-buy{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;background:#27f0ff;color:#080a1a;font:700 15px 'Onest',sans-serif;text-decoration:none}
-.tk-buy:hover{color:#080a1a;background:#7ff6ff}
-.tk-buy.off{background:#2a2f55;color:var(--muted);pointer-events:none;font-size:12px}
-.tk.best{background:#1b2363;box-shadow:inset 0 0 0 2px #27f0ff}
-.tk.best .tk-lbl{padding:4px 7px;background:#27f0ff;color:#080a1a}
-.tk.meet .tk-lbl{color:#ff8fd6}
-@media (min-width:700px){.tk{--s:170px;min-height:136px}.tk h3{font-size:21px}.tk p{font-size:14px}.tk-pr{font-size:36px}.tk-main{padding:18px 22px}}
-@media (max-width:380px){.tk{--s:104px}.tk-pr{font-size:24px}}
+/* тарифы: карточки в цветах Cyber Monday */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.c{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;background:#10163c;border:1px solid rgba(39,240,255,.22)}
+.c .lbl{align-self:flex-start;font:700 11px/1 'Onest',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fe9f2}
+.c h3{font-size:20px;line-height:1.2}
+.c .pr{font:900 44px/1 'Unbounded',sans-serif;color:#fff}
+.c p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.c .cbtn{display:flex;align-items:center;justify-content:center;min-height:54px;background:transparent;color:#fff;border:1px solid rgba(39,240,255,.6);font:700 16px 'Onest',sans-serif;text-decoration:none;transition:background .2s,color .2s}
+.c .cbtn:hover{background:#27f0ff;color:#080a1a}
+.c.best{background:linear-gradient(170deg,#1b2470,#10163c);border:2px solid #27f0ff;box-shadow:0 0 40px rgba(39,240,255,.18)}
+.c.best .lbl{padding:5px 8px;background:#27f0ff;color:#080a1a}
+.c.best .cbtn{background:#27f0ff;color:#080a1a;border-color:#27f0ff;box-shadow:4px 4px 0 #ff2fb3}
+.c.meet{border-color:rgba(255,47,179,.55)}
+.c.meet .lbl{color:#ff8fd6}
+.c .cbtn.off{background:#232850;color:var(--muted);border-color:transparent;box-shadow:none;pointer-events:none}
+@media (max-width:900px){.cards{grid-template-columns:1fr;gap:12px}.c{padding:18px}.c .pr{font-size:38px}}
 </style>
 </head>
 <body>
@@ -441,46 +435,31 @@ summary::after{color:#27f0ff;border-radius:0}
 
   <section id="tariffs">
     <div class="wrap">
-      <div class="sec-h"><span class="mono">03 · Тарифы</span><h2>Выберите свой билет</h2><p>Тестовый запуск: в таком формате и по такой цене клуб открывается впервые и только на 60 дней.</p></div>
-      <div class="tks">
-        <div class="tk">
-          <div class="tk-main">
-            <span class="tk-lbl">Попробовать</span>
-            <h3>1 месяц</h3>
-            <p>Доступ в клуб на декабрь, чтобы познакомиться с форматом.</p>
-          </div>
-          <div class="tk-stub">
-            <span class="tk-no">№ 01</span>
-            <b class="tk-pr">30 €</b>
-            <a class="tk-buy" data-buy="1m" href="#">Купить</a>
-          </div>
+      <div class="sec-h"><span class="mono">03 · Тарифы</span><h2>Выберите свой тариф</h2><p>Тестовый запуск: в таком формате и по такой цене клуб открывается впервые и только на 60 дней.</p></div>
+      <div class="cards">
+        <div class="c">
+          <span class="lbl">Попробовать</span>
+          <h3>1 месяц</h3>
+          <div class="pr">30 €</div>
+          <p>Доступ в клуб на декабрь, чтобы познакомиться с форматом.</p>
+          <a class="cbtn" data-buy="1m" href="#">Купить за 30 €</a>
         </div>
-        <div class="tk best">
-          <div class="tk-main">
-            <span class="tk-lbl">Выгоднее на 10 €</span>
-            <h3>2 месяца</h3>
-            <p>Декабрь и январь в клубе.</p>
-          </div>
-          <div class="tk-stub">
-            <span class="tk-no">№ 02</span>
-            <b class="tk-pr">50 €</b>
-            <a class="tk-buy" data-buy="2m" href="#">Купить</a>
-          </div>
+        <div class="c best">
+          <span class="lbl">Выгоднее на 10 €</span>
+          <h3>2 месяца</h3>
+          <div class="pr">50 €</div>
+          <p>Декабрь и январь в клубе.</p>
+          <a class="cbtn" data-buy="2m" href="#">Купить за 50 €</a>
         </div>
-        <div class="tk meet">
-          <div class="tk-main">
-            <span class="tk-lbl">С офлайн-встречей в Варшаве</span>
-            <h3>2 месяца + встреча в январе</h3>
-            <p>Декабрь и январь в клубе плюс личная встреча со мной и участниками в Варшаве в январе.</p>
-          </div>
-          <div class="tk-stub">
-            <span class="tk-no">№ 03</span>
-            <b class="tk-pr">99 €</b>
-            <a class="tk-buy" data-buy="meet" href="#">Купить</a>
-          </div>
+        <div class="c meet">
+          <span class="lbl">С офлайн-встречей в Варшаве</span>
+          <h3>2 месяца + встреча в январе</h3>
+          <div class="pr">99 €</div>
+          <p>Декабрь и январь в клубе плюс личная встреча со мной и участниками в Варшаве в январе.</p>
+          <a class="cbtn" data-buy="meet" href="#">Купить за 99 €</a>
         </div>
       </div>
-      <p class="tnote" data-tnote>Оплата картой, Apple Pay или Google Pay через Stripe. После оплаты доступ придет в Telegram-боте.</p>
+      <p class="tnote" data-tnote>Кнопка откроет Telegram-бот: там выбираете тариф и оплачиваете картой. Доступ в клуб бот пришлет сразу после оплаты.</p>
     </div>
   </section>
 
@@ -535,11 +514,8 @@ summary::after{color:#27f0ff;border-radius:0}
     start: '2026-11-30T12:00:00+01:00',
     end:   '2026-12-01T12:00:00+01:00',
     phase: '',   // '' = по времени; 'before' | 'open' | 'closed' вручную. Для проверки: ?phase=open
-    links: {
-      '1m':   'https://buy.stripe.com/dRmbJ27FQ59ug5e0cS2gp2U',   // 30 €
-      '2m':   'https://buy.stripe.com/cNidRa2lw7hC8CM6Bg2gp2V',   // 50 €
-      'meet': 'https://buy.stripe.com/5kQbJ2gcmcBWbOY5xc2gp2W'    // 99 €
-    },
+    // все кнопки тарифов ведут в бота: воронка Zenedu 57990 «CM26 · RI Club · тарифы (сайт)», там оплата
+    botLink: 'https://t.me/Denro_Invest_bot?start=lo2dhErJADKpRxMG',
     analyticsUrl: '/.netlify/functions/track'
   };
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
@@ -563,14 +539,14 @@ summary::after{color:#27f0ff;border-radius:0}
   $$('[data-buy]').forEach(function (a) {
     var k = a.getAttribute('data-buy');
     if (phase === 'open') {
-      a.href = C.links[k];
+      a.href = C.botLink; a.target = '_blank'; a.rel = 'noopener';
       a.addEventListener('click', function () {
         sheets('cm_click', k);
         px('track', 'InitiateCheckout', { value: price[k], currency: 'EUR', content_name: 'CM26 club ' + k });
       });
     } else {
       a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
-      a.textContent = phase === 'before' ? 'С 30.11 12:00' : 'Закрыт';
+      a.textContent = phase === 'before' ? 'Продажа с 30.11, 12:00' : 'Набор закрыт';
     }
   });
 
